@@ -1,18 +1,13 @@
 ---
 import PostRow from "../components/PostRow.astro";
 import WorkCard from "../components/WorkCard.astro";
-import Lightbox from "../components/Lightbox.astro";
-import { getCollection } from "astro:content";
 import { getPosts } from "../lib/posts.js";
-import { getExtras } from "../lib/extras.js";
+import { EMAIL, GAME, intro, jobs } from "../lib/home.js";
 import { getProjects } from "../lib/projects.js";
 const latest = (await getPosts()).slice(0, 3);
-const extras = await getExtras();
 const toCard = (p) => ({ title: p.data.title, description: p.data.summary, role: p.data.role, year: p.data.year, tags: p.data.tags, image: p.data.thumbnail ?? p.data.cover, href: `/projects/${p.id}/` });
 const projects = (await getProjects("work")).map(toCard);
 const moreList = await getProjects("more");
-const sandbox = (await getCollection("sandbox")).sort((a, b) => b.data.date - a.data.date);
-const isImage = (h = "") => /\.(jpe?g|png|webp|gif|avif)$/i.test(h);
 ---
 <!doctype html>
 <html lang="en">
@@ -60,26 +55,27 @@ const isImage = (h = "") => /\.(jpe?g|png|webp|gif|avif)$/i.test(h);
   <main class="page">
 
     <section class="hero">
-      <video class="hero-video" src="/media/chick.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <a class="hero-video duck-link" href={GAME} target="_blank" rel="noopener" aria-label="Play Duck After Dark">
+        <video src="/media/chick.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <span class="duck-tip" aria-hidden="true">Play Duck After Dark ↗</span>
+      </a>
       <div class="brand">
         <h1 class="logo">SAHIL<span class="sr-only"> Pednekar</span></h1>
         <span class="handle">/ @sahil_pednekar3</span>
       </div>
-      <h2 class="headline">product designer<br>focused on interaction design.</h2>
+      <h2 class="headline">{intro[0]}</h2>
       <div class="intro">
-        <p>I'm Sahil, a 26-year-old designer.</p>
-        <p>I started as a product designer, and these days I'm mostly into <b>visual design</b> and <b>design engineering</b>.</p>
-        <p>Right now that's at One Click. Say hi at <a href="mailto:sahilpednekar332000@gmail.com">sahilpednekar332000@gmail.com</a>, or find me on <a href="https://x.com/sahil_pednekar3" target="_blank" rel="noopener">X</a> and <a href="https://github.com/sahil639" target="_blank" rel="noopener">GitHub</a>.</p>
+        <p>{intro[1]}</p>
       </div>
     </section>
 
     <section class="contact">
       <p class="status">Currently taking on new work.</p>
       <div class="actions">
-        <a class="icon-btn" href="mailto:sahilpednekar332000@gmail.com" aria-label="Email Sahil">
+        <a class="icon-btn" href={`mailto:${EMAIL}`} aria-label="Email Sahil">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
         </a>
-        <button class="icon-btn" type="button" data-copy="sahilpednekar332000@gmail.com" aria-label="Copy email address">
+        <button class="icon-btn" type="button" data-copy={EMAIL} aria-label="Copy email address">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span class="tip" role="status">Email copied</span>
         </button>
@@ -88,31 +84,13 @@ const isImage = (h = "") => /\.(jpe?g|png|webp|gif|avif)$/i.test(h);
     </section>
 
     <section class="work" aria-label="Experience">
-      <a class="job now" href="https://www.capx.ai/" target="_blank" rel="noopener">
-        <div class="track"></div>
-        <div class="co"><img src="/images/work/capx.png" alt="" width="28" height="28"><span>CAPX</span></div>
-        <p class="years">2024 - 2026</p>
-      </a>
-      <a class="job now" href="https://www.capx.ai/" target="_blank" rel="noopener">
-        <div class="track"></div>
-        <div class="co"><img src="/images/work/one-click.png" alt="" width="28" height="28"><span>One Click</span></div>
-        <p class="years">2024 - NOW</p>
-      </a>
-      <a class="job" href="https://questbook.app/" target="_blank" rel="noopener">
-        <div class="track"></div>
-        <div class="co"><img src="/images/work/questbook.png" alt="" width="28" height="28"><span>Questbook</span></div>
-        <p class="years">2023</p>
-      </a>
-      <a class="job" href="https://dehidden.com/" target="_blank" rel="noopener">
-        <div class="track"></div>
-        <div class="co"><img src="/images/work/dehidden.png" alt="" width="28" height="28"><span>Dehidden</span></div>
-        <p class="years">2022-2023</p>
-      </a>
-      <a class="job" href="https://zelta.io/" target="_blank" rel="noopener">
-        <div class="track"></div>
-        <div class="co"><img src="/images/work/zelta.png" alt="" width="28" height="28"><span>ZELTA</span></div>
-        <p class="years">2021 - 2022</p>
-      </a>
+      {jobs.map((j) => (
+        <a class:list={["job", { now: j.now }]} href={j.href} target="_blank" rel="noopener">
+          <div class="track"></div>
+          <div class="co"><img src={j.logo} alt="" width="28" height="28"><span>{j.name}</span></div>
+          <p class="years">{j.years}</p>
+        </a>
+      ))}
     </section>
 
     <section class="elsewhere">
@@ -144,10 +122,7 @@ const isImage = (h = "") => /\.(jpe?g|png|webp|gif|avif)$/i.test(h);
     </section>
 
     <section class="more" id="more">
-      <div class="more-head">
-        <span class="stamp" aria-hidden="true"><span>{moreList.length}</span></span>
-        <h2>More from me</h2>
-      </div>
+      <div class="more-head"><h2>More from me</h2></div>
       <ul class="more-list">
         {moreList.map((p) => (
           <li>
@@ -156,30 +131,11 @@ const isImage = (h = "") => /\.(jpe?g|png|webp|gif|avif)$/i.test(h);
               <span class="more-name">{p.data.title}</span>
               <span class="more-arrow" aria-hidden="true">↗</span>
             </a>
+            {p.data.tags.map((t) => <span class="tag-chip">{t}</span>)}
             <p>{p.data.summary}</p>
           </li>
         ))}
       </ul>
-    </section>
-
-    <section class="extras" id="extras">
-      <h2 class="label section-title">EXTRAS</h2>
-      <p class="section-note">Posters, graphics and visual odds and ends.</p>
-      <a class="extras-strip" href="/extras/" aria-label="See all extra graphics">
-        {extras.slice(0, 4).map((x) => <img src={x.src} alt="" loading="lazy" decoding="async" width={x.width} height={x.height} />)}
-      </a>
-      <a class="btn-line" href="/extras/">SEE ALL GRAPHICS &nbsp;-&gt;</a>
-    </section>
-
-    <section class="sandbox" id="sandbox">
-      <h2 class="label section-title">SANDBOX</h2>
-      <p class="section-note">Interactive pieces and graphic experiments.</p>
-      <div class="cards work-grid">
-        {sandbox.slice(0, 4).map(({ data }) => (
-          <WorkCard title={data.title} description={data.description} badge={data.kind.toUpperCase()} image={data.thumbnail} href={data.href} lightbox={isImage(data.href)} />
-        ))}
-      </div>
-      <a class="btn-line" href="/sandbox/">OPEN THE SANDBOX &nbsp;-&gt;</a>
     </section>
 
     <section class="contrib" data-github="sahil639" data-year="2026" aria-label="GitHub contributions">
@@ -193,7 +149,6 @@ const isImage = (h = "") => /\.(jpe?g|png|webp|gif|avif)$/i.test(h);
     </footer>
 
   </main>
-  <Lightbox />
   <script is:inline src="/js/main.js" defer></script>
 </body>
 </html>

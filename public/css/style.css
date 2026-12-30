@@ -66,6 +66,7 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
 .brand .handle { font-family: "ARK-ES", var(--mono); font-size: 18px; line-height: 1.4; letter-spacing: .2px; color: #3d3d3d; }
 
 .headline {
+  position: relative; z-index: 1;
   margin-top: 24px;
   max-width: 390px;
   font-family: "ARK-ES", var(--mono);
@@ -91,8 +92,17 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
   max-width: 455px;
   aspect-ratio: 1;
   object-fit: cover;
-  pointer-events: none;
 }
+.hero-video video { width: 100%; height: 100%; object-fit: cover; transition: filter .35s ease; }
+.duck-tip {
+  position: absolute; left: 50%; bottom: 4%; transform: translate(-50%, 6px);
+  padding: 6px 12px; border: 1px solid #4d4d4d; border-radius: 12px; background: #000;
+  font-size: 14px; line-height: 1.4; white-space: nowrap; color: var(--mint);
+  opacity: 0; transition: opacity .25s, transform .25s;
+}
+.duck-link:hover video, .duck-link:focus-visible video { filter: brightness(.45); }
+.duck-link:hover .duck-tip, .duck-link:focus-visible .duck-tip { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: none) { .duck-tip { opacity: 1; transform: translate(-50%, 0); } }
 
 /* ---------- Contact ---------- */
 .contact { position: relative; z-index: 1; margin-top: 44px; }
@@ -135,7 +145,7 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
   scrollbar-width: none;
 }
 .work::-webkit-scrollbar { display: none; }
-.job { flex: none; width: 153px; transition: opacity .2s; }
+.job { flex: none; min-width: 153px; transition: opacity .2s; }
 .job:hover { opacity: .8; }
 .job .track { position: relative; height: 8px; }
 .job .track::before { content: ""; position: absolute; left: 8px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: #5e5e5e; }
@@ -144,6 +154,7 @@ h1, h2, h3, p { margin: 0; font-weight: 400; }
 .job.now .track::after { background: linear-gradient(90deg, #24ff0d, transparent 85%); }
 .job .co { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
 .job .co img { width: 28px; height: 28px; border-radius: 8px; outline: 1px solid #4d4d4d; outline-offset: -1px; object-fit: cover; }
+.job .co span { padding-right: 20px; white-space: nowrap; }
 .job .co span, .job .years { font-size: 14px; line-height: 1.4; letter-spacing: .2px; }
 .job .years { margin-top: 9px; color: var(--muted); }
 
@@ -390,25 +401,12 @@ a.tag:hover { color: var(--text); }
 /* More from me — simple list */
 .more-head { display: flex; align-items: center; gap: 18px; margin-top: 72px; }
 .more-head h2 { font-size: 22px; line-height: 1.3; letter-spacing: .1px; color: var(--text); }
-.stamp {
-  position: relative; display: block; width: 64px; height: 76px; flex: none;
-  padding: 4px; border: 3px dotted #000; background: #f3e9d6; background-clip: border-box;
-}
-.stamp span {
-  position: relative; display: block; height: 100%; padding: 4px 5px;
-  background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,.08) 5px 6px), linear-gradient(#9b2346, #5a0f26);
-  font: 700 12px/1 Georgia, serif; color: #f3e9d6;
-}
-.stamp span::after {
-  content: ""; position: absolute; left: 50%; bottom: 12px; width: 26px; height: 26px; transform: translateX(-50%);
-  border-radius: 50%; background: repeating-conic-gradient(#f9b4b4 0 8deg, transparent 8deg 30deg);
-  -webkit-mask: radial-gradient(circle, #000 0 60%, transparent 61%); mask: radial-gradient(circle, #000 0 60%, transparent 61%);
-}
 .more-list { display: flex; flex-direction: column; gap: 30px; margin: 30px 0 0; padding: 0; list-style: none; }
-.more-link { display: inline-flex; align-items: center; gap: 12px; }
+.more-link { display: inline-flex; vertical-align: middle; align-items: center; gap: 12px; }
 .more-link img { width: 24px; height: 24px; border-radius: 6px; outline: 1px solid #333; outline-offset: 1px; }
 .more-name { font-size: 18px; line-height: 1.3; color: var(--text); border-bottom: 1.5px dotted #3d6bff; padding-bottom: 2px; transition: color .2s, border-color .2s; }
 .more-arrow { font-size: 13px; color: var(--muted); transition: transform .2s, color .2s; }
+.more-list .tag-chip { margin-left: 8px; vertical-align: middle; }
 .more-link:hover .more-name { color: var(--mint); border-bottom-color: var(--mint); }
 .more-link:hover .more-arrow { color: var(--mint); transform: translate(2px, -2px); }
 .more-list p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--muted); }
@@ -451,7 +449,8 @@ a.tag:hover { color: var(--text); }
 @media (max-width: 809.98px) {
   .page { padding-top: 72px; }
   .hero { display: flex; flex-direction: column; }
-  .hero-video { position: static; order: -1; width: 172px; height: 175px; margin-bottom: 24px; }
+  .hero-video { position: relative; top: auto; left: auto; order: -1; width: 172px; height: 175px; margin-bottom: 24px; }
+  .hero-video .duck-tip { left: 0; transform: none; }
   .brand .handle { font-size: 12px; }
   .contact { margin-top: 44px; }
   .icon-btn { width: 40px; height: 40px; }

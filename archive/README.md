@@ -21,3 +21,12 @@ To restore: move the mp4 back to `public/media/` and paste the tag back into the
 
 ## Old projects section
 The Figma link and the "Getting Started" scramble cards are in `home-snippets.html`.
+
+## Sandbox and Extras (taken off 2026-12-28)
+- `sandbox-extras/`: both pages, the sandbox items (`content/`), `extras.js`, and the home page as it was before
+- The images are still in `public/extras/` and `public/sandbox/`
+
+To restore: move the pages to `src/pages/`, `extras.js` to `src/lib/`, `content/` to `content/sandbox/`, bring back the sandbox collection in `src/content.config.ts` and `keystatic.config.ts` (see git history), and remove their lines from `public/_redirects`.
+
+## Old project pages
+`projects/`: the placeholder case studies. Their images are still in `public/projects/`.

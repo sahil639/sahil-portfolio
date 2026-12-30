@@ -2,11 +2,9 @@
 // Alternate landing page in a dark "developer site" style. Lives at /v2/. Not linked from the main nav.
 import { getProjects } from "../lib/projects.js";
 import { getPosts, niceDate } from "../lib/posts.js";
-import { getCollection } from "astro:content";
 
 const projects = await getProjects();
 const posts = await getPosts();
-const sandbox = (await getCollection("sandbox")).sort((a, b) => b.data.date - a.data.date);
 const featured = projects[0];
 const latestPost = posts[0];
 const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
@@ -15,13 +13,12 @@ const count = (fn) => projects.filter(fn).length;
 const nav = [
   ["B", "BLOG", "/blog/"],
   ["P", "PROJECTS", "#projects"],
-  ["S", "SANDBOX", "/sandbox/"],
-  ["E", "EXTRAS", "/extras/"],
   ["G", "GITHUB", "https://github.com/sahil639"],
   ["X", "TWITTER", "https://x.com/sahil_pednekar3"],
   ["R", "RESUME", "/sahil-pednekar-resume.pdf"],
 ];
 const jobs = [
+  ["TIBBA DESIGN STUDIO", "2026–NOW", true],
   ["ONE CLICK", "2024–NOW", true],
   ["CAPX", "2024–2026", true],
   ["QUESTBOOK", "2023"],
@@ -147,10 +144,6 @@ const ext = (h) => h.startsWith("http");
             </a>
           ))}
           <p class="none" hidden>Nothing matches those filters.</p>
-          <div class="more-cards">
-            <a class="more-card" href="/sandbox/"><span>Sandbox</span><small>{sandbox.length} experiments</small></a>
-            <a class="more-card" href="/extras/"><span>Extras</span><small>Graphics &amp; posters</small></a>
-          </div>
         </div>
       </div>
     </section>

@@ -5,13 +5,11 @@
 ## About
 - Role: Product Designer / Interaction Designer
 - Focus: interaction design, motion design, product design, design engineering
-- Experience: One Click (2024–now), CapX (2024–2026), Questbook (2023), Dehidden (2022–2023), Zelta (2021–2022)
+- Experience: Tibba Design Studio (2026–now), One Click (2024–now), CapX (2024–2026), Questbook (2023), Dehidden (2022–2023), Zelta (2021–2022)
 
 ## Pages
 - [Home](https://sahildesign.xyz/): portfolio, experience, projects and contact
 - [Blog](https://sahildesign.xyz/blog/): notes on product design, interaction, motion, coffee and travel
-- [Extras](https://sahildesign.xyz/extras/): gallery of extra graphics and posters
-- [Sandbox](https://sahildesign.xyz/sandbox/): interactive pieces and graphic experiments
 - [Resume (PDF)](https://sahildesign.xyz/sahil-pednekar-resume.pdf)
 
 ## Elsewhere

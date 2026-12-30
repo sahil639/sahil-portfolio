@@ -10,8 +10,6 @@ export async function GET() {
   const rows = [
     { loc: `${SITE}/` },
     ...projects.map((p) => ({ loc: `${SITE}/projects/${p.id}/` })),
-    { loc: `${SITE}/extras/` },
-    { loc: `${SITE}/sandbox/` },
     { loc: `${SITE}/blog/`, lastmod: latest },
     ...posts.map((p) => ({ loc: `${SITE}/blog/${p.id}/`, lastmod: isoDate(p.data.date) })),
   ];

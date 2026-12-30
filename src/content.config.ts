@@ -15,19 +15,6 @@ const blog = defineCollection({
   }),
 });
 
-// Sandbox: one .yaml file per item in /content/sandbox/ (or use the editor at /keystatic).
-const sandbox = defineCollection({
-  loader: glob({ base: "./content/sandbox", pattern: "**/[^_]*.{yaml,yml}" }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    kind: z.enum(["interactive", "graphic"]).default("interactive"),
-    description: z.string().default(""),
-    thumbnail: z.string().optional(),
-    href: z.string().optional(),
-  }),
-});
-
 // Projects: one .mdx case study per project in /content/projects/. Images in public/projects/<project>/.
 const projects = defineCollection({
   loader: glob({ base: "./content/projects", pattern: "**/[^_]*.{md,mdx}" }),
@@ -49,4 +36,4 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, sandbox, projects };
+export const collections = { blog, projects };

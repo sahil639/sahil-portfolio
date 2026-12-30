@@ -174,30 +174,5 @@ export default config({
         }),
       },
     }),
-    sandbox: collection({
-      label: "Sandbox",
-      path: "content/sandbox/*",
-      slugField: "title",
-      format: { data: "yaml" },
-      columns: ["title", "date", "kind"],
-      schema: {
-        title: fields.slug({ name: { label: "Title" }, slug: { label: "File name" } }),
-        date: fields.date({ label: "Date", defaultValue: { kind: "today" }, validation: { isRequired: true } }),
-        kind: fields.select({
-          label: "Kind",
-          options: [
-            { label: "Interactive", value: "interactive" },
-            { label: "Graphic", value: "graphic" },
-          ],
-          defaultValue: "interactive",
-        }),
-        description: fields.text({ label: "Description", multiline: true }),
-        thumbnail: fields.image({ label: "Thumbnail (16:10)", directory: "public/sandbox", publicPath: "/sandbox/" }),
-        href: fields.text({
-          label: "Link",
-          description: "Interactive piece: /sandbox/<name>/index.html (put the files in public/sandbox/<name>/). Graphic: link to the image to open it full size. Or any https:// link.",
-        }),
-      },
-    }),
   },
 });
